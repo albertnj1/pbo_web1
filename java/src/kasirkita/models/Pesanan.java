@@ -30,6 +30,25 @@ public class Pesanan {
         this.status = STATUS_BELUM_BAYAR;
     }
 
+    public static Pesanan pulihkan(
+            String idPesanan,
+            String namaPelanggan,
+            LocalDateTime waktu,
+            String status,
+            List<DetailPesanan> items) {
+        Pesanan p = new Pesanan(idPesanan, namaPelanggan, waktu, status);
+        p.items.addAll(items);
+        return p;
+    }
+
+    private Pesanan(String idPesanan, String namaPelanggan, LocalDateTime waktu, String status) {
+        this.idPesanan = idPesanan;
+        this.namaPelanggan = namaPelanggan;
+        this.waktu = waktu;
+        this.items = new ArrayList<>();
+        this.status = status;
+    }
+
     public String getIdPesanan() {
         return idPesanan;
     }

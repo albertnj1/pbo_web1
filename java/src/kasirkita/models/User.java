@@ -9,7 +9,8 @@ import javax.crypto.spec.PBEKeySpec;
 import kasirkita.interfaces.Autentikasi;
 
 /**
- * Kelas abstrak pengguna sistem (Abstraksi). Password disimpan sebagai hash PBKDF2.
+ * Kelas abstrak pengguna sistem (Abstraksi). Password disimpan sebagai hash
+ * PBKDF2.
  */
 public abstract class User implements Autentikasi {
     private static final int ITERATIONS = 100_000;
@@ -31,6 +32,22 @@ public abstract class User implements Autentikasi {
         this.salt = new byte[16];
         new SecureRandom().nextBytes(this.salt);
         this.passwordHash = hash(password, this.salt);
+    }
+
+    protected User(String userId, String nama, String username, byte[] salt, byte[] passwordHash) {
+        this.userId = userId;
+        this.nama = nama;
+        this.username = username;
+        this.salt = salt.clone();
+        this.passwordHash = passwordHash.clone();
+    }
+
+    public byte[] getSalt() {
+        return salt.clone();
+    }
+
+    public byte[] getPasswordHash() {
+        return passwordHash.clone();
     }
 
     private static byte[] hash(String password, byte[] salt) {

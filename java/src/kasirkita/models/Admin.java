@@ -13,6 +13,10 @@ public class Admin extends User {
         super(userId, nama, username, password);
     }
 
+    public Admin(String userId, String nama, String username, byte[] salt, byte[] passwordHash) {
+        super(userId, nama, username, salt, passwordHash);
+    }
+
     @Override
     public String getRole() {
         return "Admin";
@@ -29,6 +33,7 @@ public class Admin extends User {
 
     public void ubahHargaMenu(RepositoriKasir penyimpanan, String idMenu, double hargaBaru) {
         penyimpanan.cariMenu(idMenu).setHarga(hargaBaru);
+        penyimpanan.simpanPerubahan();
     }
 
     public void hapusMenu(RepositoriKasir penyimpanan, String idMenu) {

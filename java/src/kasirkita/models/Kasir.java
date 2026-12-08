@@ -12,6 +12,10 @@ public class Kasir extends User {
         super(userId, nama, username, password);
     }
 
+    public Kasir(String userId, String nama, String username, byte[] salt, byte[] passwordHash) {
+        super(userId, nama, username, salt, passwordHash);
+    }
+
     @Override
     public String getRole() {
         return "Kasir";
@@ -46,17 +50,16 @@ public class Kasir extends User {
             MetodePembayaran metode,
             Double jumlahBayar) {
         Pembayaran pembayaran = new Pembayaran(
-            penyimpanan.buatIdPembayaran(), pesanan, metode, jumlahBayar
-        );
+                penyimpanan.buatIdPembayaran(), pesanan, metode, jumlahBayar);
         if (!pembayaran.prosesTransaksi()) {
             throw new IllegalArgumentException(String.format(
-                Locale.US,
-                "Uang kurang. Total Rp%,.0f, dibayar Rp%,.0f.",
-                pesanan.hitungTotal(),
-                pembayaran.getJumlahBayar()
-            ));
+                    Locale.US,
+                    "Uang kurang. Total Rp%,.0f, dibayar Rp%,.0f.",
+                    pesanan.hitungTotal(),
+                    pembayaran.getJumlahBayar()));
         }
         penyimpanan.getLaporan().catatTransaksi(pembayaran);
+        penyimpanan.simpanPerubahan();
         return pembayaran;
     }
 }

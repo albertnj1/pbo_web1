@@ -39,6 +39,23 @@ public class Pembayaran implements ProsesPembayaran {
         this.berhasil = false;
     }
 
+    public static Pembayaran pulihkan(
+            String idPembayaran,
+            Pesanan pesanan,
+            MetodePembayaran metode,
+            double jumlahBayar,
+            double kembalian,
+            double totalTagihan,
+            LocalDateTime waktu,
+            boolean berhasil) {
+        Pembayaran p = new Pembayaran(idPembayaran, pesanan, metode, jumlahBayar);
+        p.kembalian = kembalian;
+        p.totalTagihan = totalTagihan;
+        p.waktu = waktu;
+        p.berhasil = berhasil;
+        return p;
+    }
+
     public String getIdPembayaran() {
         return idPembayaran;
     }

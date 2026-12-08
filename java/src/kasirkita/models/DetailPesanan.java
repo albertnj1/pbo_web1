@@ -22,6 +22,16 @@ public class DetailPesanan {
         this.hargaSatuan = menu.getHarga();
     }
 
+    public static DetailPesanan pulihkan(Menu menu, int jumlah, double hargaSatuan) {
+        return new DetailPesanan(menu, jumlah, hargaSatuan);
+    }
+
+    private DetailPesanan(Menu menu, int jumlah, double hargaSatuan) {
+        this.menu = menu;
+        this.jumlah = jumlah;
+        this.hargaSatuan = hargaSatuan;
+    }
+
     public Menu getMenu() {
         return menu;
     }

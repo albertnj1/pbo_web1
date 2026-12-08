@@ -8,7 +8,8 @@ import kasirkita.models.User;
 
 /**
  * Interface kontrak penyimpanan data aplikasi kasir.
- * Implementasi dapat diganti (memori, file, database) tanpa mengubah class lain.
+ * Implementasi dapat diganti (memori, file, database) tanpa mengubah class
+ * lain.
  */
 public interface RepositoriKasir {
     Laporan getLaporan();
@@ -47,4 +48,11 @@ public interface RepositoriKasir {
     List<Pesanan> daftarPesanan(String status);
 
     void isiDataAwal();
+
+    /**
+     * Menyimpan perubahan pada objek yang sudah ada (mis. item pesanan, harga menu,
+     * laporan).
+     */
+    default void simpanPerubahan() {
+    }
 }

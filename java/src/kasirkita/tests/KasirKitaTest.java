@@ -1,7 +1,10 @@
 package kasirkita.tests;
 
 import java.lang.reflect.Modifier;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import kasirkita.interfaces.Autentikasi;
@@ -19,6 +22,7 @@ import kasirkita.models.Pembayaran;
 import kasirkita.models.Pesanan;
 import kasirkita.models.User;
 import kasirkita.storage.Penyimpanan;
+import kasirkita.storage.PenyimpananFile;
 
 /**
  * Unit test mandiri (tanpa library eksternal) yang memverifikasi semua perilaku OOP,
@@ -228,6 +232,42 @@ public class KasirKitaTest {
             Pesanan p4 = new Pesanan("O", "A");
             p4.tambahItem(new Makanan("M", "x", 1000), 1);
             assertThrows(IllegalArgumentException.class, () -> new Laporan().catatTransaksi(new Pembayaran("P", p4, "Cash", 1.0)), "Catat transaksi gagal");
+        });
+
+        run("PenyimpananFile menyimpan dan memuat ulang data permanen", () -> {
+            Path tempDir = null;
+            try {
+                tempDir = Files.createTempDirectory("kasirkita_test_");
+                RepositoriKasir db1 = new PenyimpananFile(tempDir);
+                db1.isiDataAwal();
+                Admin admin1 = (Admin) db1.login("admin", "admin123");
+                Kasir kasir1 = (Kasir) db1.login("kasir", "kasir123");
+                admin1.tambahMenu(db1, new Makanan("M99", "Bakso", 12000, "Pedas", "/images/bakso.jpg"));
+                admin1.ubahHargaMenu(db1, "M99", 14000);
+                Pesanan p = kasir1.buatPesanan(db1, "Dina");
+                p.tambahItem(db1.cariMenu("M99"), 2);
+                db1.simpanPerubahan();
+                kasir1.prosesPembayaran(db1, p, "QRIS");
+
+                // Muat ulang dari disk di instance baru
+                RepositoriKasir db2 = new PenyimpananFile(tempDir);
+                db2.isiDataAwal();
+                assertTrue(db2.login("admin", "admin123") instanceof Admin, "Admin termuat");
+                assertEquals(14000.0, db2.cariMenu("M99").getHarga(), "Harga menu terbaru termuat");
+                assertEquals("/images/bakso.jpg", db2.cariMenu("M99").getGambar(), "Gambar menu termuat");
+                assertEquals(1, db2.getLaporan().jumlahTransaksi(), "Transaksi termuat");
+                assertEquals(28000.0, db2.getLaporan().hitungTotalPendapatan(), "Total pendapatan termuat");
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            } finally {
+                if (tempDir != null) {
+                    try (var walk = Files.walk(tempDir)) {
+                        walk.sorted(Comparator.reverseOrder()).forEach(path -> {
+                            try { Files.deleteIfExists(path); } catch (Exception ignored) {}
+                        });
+                    } catch (Exception ignored) {}
+                }
+            }
         });
 
         System.out.println("\nSemua " + passed + " test berhasil dijalankan!");
