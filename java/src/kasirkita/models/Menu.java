@@ -10,8 +10,13 @@ public abstract class Menu implements MenuInfo {
     protected final String idMenu;
     protected final String nama;
     private double harga; // Private (Enkapsulasi)
+    private String gambar;
 
     public Menu(String idMenu, String nama, double harga) {
+        this(idMenu, nama, harga, "");
+    }
+
+    public Menu(String idMenu, String nama, double harga, String gambar) {
         if (idMenu == null || idMenu.trim().isEmpty()) {
             throw new IllegalArgumentException("ID menu tidak boleh kosong.");
         }
@@ -21,6 +26,7 @@ public abstract class Menu implements MenuInfo {
         this.idMenu = idMenu.trim();
         this.nama = nama.trim();
         this.harga = validasiHarga(harga);
+        this.gambar = gambar == null ? "" : gambar.trim();
     }
 
     protected static double validasiHarga(double harga) {
@@ -47,6 +53,15 @@ public abstract class Menu implements MenuInfo {
 
     public void setHarga(double hargaBaru) {
         this.harga = validasiHarga(hargaBaru);
+    }
+
+    @Override
+    public String getGambar() {
+        return gambar;
+    }
+
+    public void setGambar(String gambar) {
+        this.gambar = gambar == null ? "" : gambar.trim();
     }
 
     @Override

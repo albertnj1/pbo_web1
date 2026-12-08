@@ -16,7 +16,11 @@ public class Makanan extends Menu {
     }
 
     public Makanan(String idMenu, String nama, double harga, String tingkatPedas) {
-        super(idMenu, nama, harga);
+        this(idMenu, nama, harga, tingkatPedas, "");
+    }
+
+    public Makanan(String idMenu, String nama, double harga, String tingkatPedas, String gambar) {
+        super(idMenu, nama, harga, gambar);
         setTingkatPedas(tingkatPedas);
     }
 

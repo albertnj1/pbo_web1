@@ -12,5 +12,7 @@ public interface MenuInfo {
 
     String getKategori();
 
+    String getGambar();
+
     String tampilkanInfo();
 }

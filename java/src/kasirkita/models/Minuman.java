@@ -16,7 +16,11 @@ public class Minuman extends Menu {
     }
 
     public Minuman(String idMenu, String nama, double harga, String suhu) {
-        super(idMenu, nama, harga);
+        this(idMenu, nama, harga, suhu, "");
+    }
+
+    public Minuman(String idMenu, String nama, double harga, String suhu, String gambar) {
+        super(idMenu, nama, harga, gambar);
         setSuhu(suhu);
     }
 
